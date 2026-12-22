@@ -65,6 +65,29 @@ git clone https://github.com/jiangan-code/ai-era-ci ~/.claude/skills/ai-era-ci
 - `git checkout ep1`：四个时候；
 - `git checkout ep2`：攒批。
 
+
+## 本仓已经把它自己跑起来了（2026-12-23 实测）
+
+上面讲的是做法，下面是这份做法在本仓的落地：`aiera_ci/` 里是可运行的实现，
+`.github/workflows/` 里是 ②③，`.pre-commit-config.yaml` 是 ①，`aiera_ci/flags.py` 是 ④。
+
+```
+python -m venv .venv && .venv\Scripts\activate
+pip install -e ".[dev]"
+pre-commit install              # ① 每次提交前自动查格式和 lint
+python scripts/related_tests.py main --run   # ② 只跑和改动相关的测试
+pytest                          # ③ 全部测试（含慢测试）
+```
+
+| 时候 | 怎么验的 | 真实结果 |
+|---|---|---|
+| ① | 故意把格式写乱再提交 | 第 1 次提交被拦下（ruff format 自动改好，exit 1），第 2 次通过 |
+| ② | 只改 `aiera_ci/flags.py` | 只选中 1 个测试文件、5 个测试（快测试共 11 个、全部共 14 个） |
+| ③ | 合主干后全量 | 14 passed，1.43s |
+| ④ | 1000 个用户试开关 | 44 人打开（4.4%，设定 5%），同一用户每次结果一致 |
+
+更多细节见 [dsh/_交付说明.md](dsh/_交付说明.md)。
+
 ## License
 
 MIT
