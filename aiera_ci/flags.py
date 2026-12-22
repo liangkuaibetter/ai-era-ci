@@ -36,3 +36,8 @@ def rollout(flag: str, user_ids: list[str]) -> dict[str, object]:
         "percent": round(len(hits) / total * 100, 1) if total else 0.0,
         "sample": hits[:5],
     }
+
+
+def percent(flag: str) -> int:
+    """这个开关当前放给多少比例的用户（0-100）。"""
+    return ROLLOUT_PERCENT.get(flag, 0)
