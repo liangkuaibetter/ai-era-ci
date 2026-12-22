@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aiera-ci"
+version = "0.1.0"
+description = "把 CI 拆成四个时候：提交前检查、PR 只跑相关测试、合主干全量、上线按比例放量"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6", "pre-commit>=3.7"]
+
+[project.scripts]
+aiera-related = "aiera_ci.related:main"
+
+[tool.setuptools]
+packages = ["aiera_ci"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["slow: 慢测试，只在 ③ 合主干之后跑"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 88
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]

@@ -1,0 +1,19 @@
+# ① 提交前检查：每次 git commit 之前在你自己电脑上跑，几秒钟就完。
+# 只查格式和 lint，不跑测试。
+# 用 repo: local 而不是 ruff-pre-commit 镜像：不用连 GitHub 拉钩子仓库，
+# ruff 版本在这里钉死（0.17.8），和 CI 里 pip 装的那只对齐。
+repos:
+  - repo: local
+    hooks:
+      - id: ruff-check
+        name: ruff check --fix
+        entry: ruff check --fix
+        language: python
+        types_or: [python, pyi]
+        additional_dependencies: ["ruff==0.17.8"]
+      - id: ruff-format
+        name: ruff format
+        entry: ruff format
+        language: python
+        types_or: [python, pyi]
+        additional_dependencies: ["ruff==0.17.8"]
